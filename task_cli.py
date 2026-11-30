@@ -58,11 +58,12 @@ elif command == "mark-in-progress": #Define in-progress command. Uses arguments 
             break
 
 
-elif command == "mark-done": #Define in-progress command. Uses arguments as the variables
+elif command in ("mark-in-progress", "mark-done"): #Define in-progress command. Uses arguments as the variables
+    new_status = command.replace("mark-", "")   # "in-progress" or "done"
     for task in tasks: #loop through tasks database
         if task["id"] == int(sys.argv[2]): #finds the task whose id matches stdin
-            task["status"] = "done" #updates the content of description key
-            print("Task updated successfully. New task status is: '"'done'"'") 
+            task["status"] = new_status #updates the content of description key
+            print(f'Task updated successfully. Task {task["id"]} now marked as {new_status}') 
             break
 
 
